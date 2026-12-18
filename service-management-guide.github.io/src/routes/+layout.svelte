@@ -18,19 +18,20 @@
   import { sectionPath, segment } from '#lib/segments.js';
 
   /**
-   * `DEFAULT_THEMES`, minus the institution-specific themes (NHS
-   * England/Scotland/Wales, UK GOV.UK GDS, US USWDS) that
+   * `DEFAULT_THEMES`, minus the UK and US institution-specific themes that
    * `scripts/sync-themes.sh` excludes when it copies
-   * `@lilydesignsystem/themes` into `static/assets/themes/` — this guide is
-   * not any of those institutions. Every excluded slug starts with
-   * `united-kingdom-` or `united-states-`, matching that script's own
-   * prefix filter, so the two stay in sync without a duplicated name list.
-   * Without this, the picker would offer a theme with no stylesheet behind
-   * it to load.
+   * `@lilydesignsystem/themes` into `static/assets/themes/`. The two NHS Wales
+   * DHCW themes (Light and Dark) are the exception: they are offered, after all
+   * the others. These prefixes must match that script's filter; otherwise the
+   * picker would offer a theme with no stylesheet behind it to load.
    */
-  const GENERIC_THEMES = DEFAULT_THEMES.filter(
-    (slug) => !slug.startsWith('united-kingdom-') && !slug.startsWith('united-states-')
-  );
+  const DHCW_PREFIX = 'united-kingdom-national-health-service-wales-dhcw-';
+  const SITE_THEMES = [
+    ...DEFAULT_THEMES.filter(
+      (slug) => !slug.startsWith('united-kingdom-') && !slug.startsWith('united-states-')
+    ),
+    ...DEFAULT_THEMES.filter((slug) => slug.startsWith(DHCW_PREFIX))
+  ];
 
   let { children } = $props();
 
@@ -233,8 +234,10 @@
       linkProps={{ navigate: searchNavigate }}
       searchProps={{ navigate: searchNavigate }}
       themesUrl="/assets/themes/"
-      themes={browser ? GENERIC_THEMES : []}
+      themes={browser ? SITE_THEMES : []}
       themeProps={{
+        // Keep SITE_THEMES' order: UK themes last, not sorted in by name.
+        sortThemes: false,
         defaultValue: 'light',
         detectFromSystem: true,
         storageKey: 'service-management-guide-theme'

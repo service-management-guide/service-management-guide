@@ -10,13 +10,16 @@
 # `postinstall`), so the directory is gitignored rather than committed — unlike
 # `src/content/`, there is nothing here to review or diff by hand.
 #
-# Institution-specific themes (NHS England/Scotland/Wales, UK GOV.UK GDS, US
-# USWDS) are deliberately excluded: this book is not any of those
+# UK and US institution-specific themes (NHS England/Scotland/Wales, UK GOV.UK
+# GDS, US USWDS) are deliberately excluded: this book is not any of those
 # institutions, and shipping their themes would imply an affiliation that
 # does not exist. Every excluded slug starts with `united-kingdom-` or
-# `united-states-` (see the package's own index.md for the full 45-theme
-# list), so the filter below is a prefix check, not a hardcoded exclusion
-# list that could silently drift from what the package actually ships.
+# `united-states-`, so the filter below is a prefix check, not a hardcoded
+# exclusion list that could silently drift from what the package ships.
+#
+# The exception is the NHS Wales DHCW pair (Light and Dark), included at the
+# maintainer's request. `src/routes/+layout.svelte` applies the same filter to
+# the picker's list; change both together.
 #
 # Usage:
 #   ./scripts/sync-themes.sh
@@ -43,6 +46,7 @@ skipped=0
 for theme_file in "$source_dir"/*.css; do
     name=$(basename "$theme_file")
     case "$name" in
+        united-kingdom-national-health-service-wales-dhcw-*) ;;
         united-kingdom-*|united-states-*)
             skipped=$((skipped + 1))
             continue
@@ -52,4 +56,4 @@ for theme_file in "$source_dir"/*.css; do
     total=$((total + 1))
 done
 
-echo "Synced $total generic themes to static/assets/themes/ (skipped $skipped institution-specific themes) from @lilydesignsystem/themes"
+echo "Synced $total themes to static/assets/themes/ (skipped $skipped UK/US institution-specific themes) from @lilydesignsystem/themes"

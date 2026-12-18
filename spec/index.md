@@ -210,7 +210,7 @@ A change that adds, renames, renumbers, or removes a topic or a defined term upd
 Same architecture as the *Agile ITIL Guide* site (itself modelled on `~/git/public-value-guide/public-value-guide.github.io`).
 
 - **Stack:** SvelteKit with Svelte 5 and `@sveltejs/adapter-static`, prerendering every page; Vite; TypeScript; **pnpm** only (`pnpm-lock.yaml`, `pnpm-workspace.yaml`, pinned `packageManager`).
-- **Design system:** Lily Design System packages (`@lilydesignsystem/svelte-headless`, `svelte-picker-bar`, `themes`); headless components, all styling in `static/assets/style.css`; institution-specific themes excluded by `scripts/sync-themes.sh`.
+- **Design system:** Lily Design System packages (`@lilydesignsystem/svelte-headless`, `svelte-picker-bar`, `themes`); headless components, all styling in `static/assets/style.css`; UK and US institution-specific themes excluded by `scripts/sync-themes.sh`, except "NHS Wales DHCW Light" and "NHS Wales DHCW Dark", which the theme picker lists last.
 - **i18n:** Sveltia i18n; one message file per locale in `src/lib/locales/<locale>.json`; locales registered in `src/lib/locales.ts`.
 - **Search:** build-time index per locale (`scripts/build-search-index.mjs`) queried through the picker bar.
 - **Routes:** `/` redirects to the reader's locale; `/<locale>/`; `/<locale>/topics/<slug>/`; `/glossary/`; `/index/`; `/skills/`; `/sitemap.xml`. Every route prerenders.
