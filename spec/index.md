@@ -215,7 +215,7 @@ Same architecture as the *Agile ITIL Guide* site (itself modelled on `~/git/publ
 - **Search:** build-time index per locale (`scripts/build-search-index.mjs`) queried through the picker bar.
 - **Routes:** `/` redirects to the reader's locale; `/<locale>/`; `/<locale>/topics/<slug>/`; `/glossary/`; `/index/`; `/skills/`; `/sitemap.xml`. Every route prerenders.
 - **Content:** `scripts/sync-content.sh` copies locales, glossary, index, skills, `spec/topics.tsv`, and `llms.*` into `src/content/` and `static/`. The copy is committed; never edit it by hand.
-- **Deployment:** `bin/deploy-site` runs `git subtree push --prefix=service-management-guide.github.io site main` to the `service-management-guide/service-management-guide.github.io` repository; its `.github/workflows/deploy.yml` builds with pnpm and deploys with `actions/deploy-pages`. Never push to the site repository directly.
+- **Deployment:** `bin/deploy-site` publishes a `git subtree split` of `service-management-guide.github.io/` to the `service-management-guide/service-management-guide.github.io` repository (merging when the histories have diverged, never forcing, and stopping if the site has content that was never here), and the `publish-site.yml` workflow runs the same script on push; its `.github/workflows/deploy.yml` builds with pnpm and deploys with `actions/deploy-pages`. Never push to the site repository directly.
 - **Quality bar:** `pnpm check` reports 0 errors; `pnpm build` has no prerender failures; no horizontal scroll at 1440px and 390px; a clean console.
 
 ## 10. Definition of done (per topic)
